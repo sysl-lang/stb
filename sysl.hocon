@@ -9,7 +9,7 @@
 // This is the block a *consumer* writes to reach this package:
 //
 //     dependencies {
-//       stb { git = "github.com/sysl-lang/stb", version = "0.2.1" }
+//       stb { git = "github.com/sysl-lang/stb", version = "0.2.2" }
 //     }
 //
 // The coordinate is identity rather than a URL, so it carries no `https://`, and the version is the
@@ -29,12 +29,12 @@
 
 package {
   name    = "stb"
-  version = "0.2.1"
+  version = "0.2.2"
 
-  // **The oldest compiler this builds with.** The font module's checker wraps its arithmetic where
-  // stb's does (`-%`, `+%`, from 0.8.0) and its tests read their fixtures with `embed`; 0.8.10 is
-  // the release it was built and tested with.
-  sysl = "0.8.10"
+  // **The oldest compiler this builds with.** The externs take `*const` pointers for the input
+  // stb's headers declare `const`, which is checked from 0.21.0; the font module's checker wraps
+  // its arithmetic where stb's does (`-%`, `+%`) and its tests read their fixtures with `embed`.
+  sysl = "0.21.0"
 }
 
 // **`heap`, and nothing else, and both halves of that took a decision.**
