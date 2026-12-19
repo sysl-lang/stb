@@ -110,7 +110,7 @@ extern "stbi_is_16_bit_from_memory" is_16_bit(data: *const u8, len: int) -> int
 // **It is global state**, and stb makes it thread-local where the compiler offers a way to. The
 // layer above reads it immediately after a null return and copies it, which is the only use of it
 // that is sound.
-extern "stbi_failure_reason" failure_reason() -> *u8
+extern "stbi_failure_reason" failure_reason() -> *const u8
 
 // Releases what a decode handed back. **stb's own**, rather than `free` behind a name of this
 // package's choosing, because stb reserves the right to allocate a decode from somewhere else.
